@@ -223,6 +223,7 @@ export function getXrayData(config, modus) {
                 let notBase64 = "false"
                 let enable = "true"
                 let none = user.email;
+                let _none = null
 
                 if (protocol === "hysteria") {
                     password = user.auth
@@ -253,6 +254,11 @@ export function getXrayData(config, modus) {
                             if (user.none != null &&
                                 user.none != "") {
                                 none = user.none
+                                _none = user.none
+                            } else if (SubConfig.all_user?.none != null &&
+                                SubConfig.all_user?.none != ""
+                            ) {
+                                none = SubConfig.all_user.none
                             }
 
                             const re = new RegExp("^\/[a-zA-Z0-9\/]{6,}\/" + user.name + "\.$");
@@ -274,7 +280,7 @@ export function getXrayData(config, modus) {
                         "enable": enable,
                         "proxurl_not_base64": notBase64,
                         "sub_url": sub_url,
-                        "none": none,
+                        "none": _none,
                         "nodes": nodes
                     })
 

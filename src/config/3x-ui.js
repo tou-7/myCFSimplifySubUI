@@ -281,6 +281,10 @@ export async function _3xuiConfig(env) {
                 if (SubConfig.users_obj[`${user.email}`]?.none != null &&
                     SubConfig.users_obj[`${user.email}`]?.none != "") {
                     none = SubConfig.users_obj[`${user.email}`].none
+                } else if (SubConfig.all_user?.none != null &&
+                    SubConfig.all_user?.none != ""
+                ) {
+                    none = SubConfig.all_user.none
                 }
 
                 if (typeof SubConfig.users_obj[`${user.email}`] === 'object' &&
@@ -299,7 +303,7 @@ export async function _3xuiConfig(env) {
                         "security": null,
                         "sni": null,
                         "isInsecure": null,
-                        "none": none,
+                        "none": null,
                         "nodes": []
                     }
                 }

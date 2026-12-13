@@ -508,6 +508,7 @@ export function renewConfig(obj) {
             "isInsecure": obj.all_user?.isInsecure,
             "sni": obj.all_user?.sni,
             "security": obj.all_user?.security,
+            "none": obj.all_user?.none,
             "nodes": nodes
         },
         "backup": {
@@ -588,14 +589,16 @@ export function originConfig() {
                 "addr": null,
                 "port 说明": "指定所有用户端口,参考addr说明",
                 "port": null,
-                "ports 说明": "指定'hysteria2' 端口跳跃范围",
+                "ports 说明": "指定所有用户'hysteria2' 端口跳跃范围",
                 "ports": null,
                 "isInsecure 说明": "'tls'跳过证书验证",
                 "isInsecure": null,
-                "sni 说明": "指定所以用户sni,例如:'nginx sni'分流,参考addr说明",
+                "sni 说明": "指定所有用户sni,例如:'nginx sni'分流,参考addr说明",
                 "sni": null,
-                "security 说明": "指定所以用户'security'值,例如:VMess + WebSocket + 前置Nginx tls',参考addr说明",
+                "security 说明": "指定所有用户'security'值,例如:VMess + WebSocket + 前置Nginx tls',参考addr说明",
                 "security": "tls",
+                "none 说明": "指定所有用户链接名称",
+                "none": null,
                 "nodes 说明": "多节点,相同协议,地址,sni,名称不一样,参考addr说明",
                 "nodes": [
                     {
